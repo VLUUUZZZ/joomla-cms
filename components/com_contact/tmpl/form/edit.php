@@ -21,7 +21,8 @@ use Joomla\CMS\Router\Route;
 /** @var Joomla\CMS\WebAsset\WebAssetManager $wa */
 $wa = $this->getDocument()->getWebAssetManager();
 $wa->useScript('keepalive')
-    ->useScript('form.validate');
+    ->useScript('form.validate')
+    ->useScript('com_contact.form-edit');
 
 $this->tab_name         = 'com-contact-form';
 $this->ignore_fieldsets = ['details', 'item_associations', 'language'];
@@ -68,11 +69,11 @@ $this->useCoreUI        = true;
             <?php echo $this->form->renderControlFields(); ?>
         </fieldset>
         <div class="d-grid gap-2 d-sm-block mb-2">
-            <button type="button" class="btn btn-primary" onclick="Joomla.submitbutton('contact.save')">
+            <button type="button" class="btn btn-primary" data-submit-task="contact.save">
                 <span class="icon-check" aria-hidden="true"></span>
                 <?php echo Text::_('JSAVE'); ?>
             </button>
-            <button type="button" class="btn btn-danger" onclick="Joomla.submitbutton('contact.cancel')">
+            <button type="button" class="btn btn-danger" data-submit-task="contact.cancel">
                 <span class="icon-times" aria-hidden="true"></span>
                 <?php echo Text::_('JCANCEL'); ?>
             </button>
