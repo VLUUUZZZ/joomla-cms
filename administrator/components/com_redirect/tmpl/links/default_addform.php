@@ -12,6 +12,10 @@ defined('_JEXEC') or die;
 
 use Joomla\CMS\Language\Text;
 
+/** @var \Joomla\Component\Redirect\Administrator\View\Links\HtmlView $this */
+
+$this->getDocument()->getWebAssetManager()->useScript('webcomponent.toolbar-button');
+
 ?>
 
 <div class="accordion d-none d-sm-block" id="accordion1">
@@ -46,9 +50,11 @@ use Joomla\CMS\Language\Text;
                         <input class="form-control" type="text" name="comment" id="comment" value="" size="50">
                     </div>
                 </div>
-                <button class="btn btn-primary" type="button" onclick="this.form.task.value='links.duplicateUrls';this.form.submit();">
-                    <?php echo Text::_('COM_REDIRECT_BUTTON_UPDATE_LINKS'); ?>
-                </button>
+                <joomla-toolbar-button task="links.duplicateUrls">
+                    <button class="btn btn-primary" type="button">
+                        <?php echo Text::_('COM_REDIRECT_BUTTON_UPDATE_LINKS'); ?>
+                    </button>
+                </joomla-toolbar-button>
             </fieldset>
         </div>
     </div>

@@ -157,6 +157,7 @@
     insertResults(results) {
       // For creating an individual ID for each result we use a counter
       this.states.counter += 1;
+      const { counter } = this.states;
 
       // Create a container into which all the results will be inserted
       const resultsDiv = document.createElement('div');
@@ -166,7 +167,7 @@
       // Create some elements for each result and insert it into the container
       results.forEach((item, index) => {
         const a = document.createElement('a');
-        a.setAttribute('onclick', `Joomla.overrider.selectString(${this.states.counter}${index});`);
+        a.addEventListener('click', () => this.selectString(`${counter}${index}`));
         a.setAttribute('href', '#');
         a.classList.add('list-group-item', 'list-group-item-action', 'flex-column', 'align-items-start');
 

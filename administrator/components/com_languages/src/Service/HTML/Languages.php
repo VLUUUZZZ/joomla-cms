@@ -10,6 +10,7 @@
 
 namespace Joomla\Component\Languages\Administrator\Service\HTML;
 
+use Joomla\CMS\Factory;
 use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Language\Text;
 
@@ -48,13 +49,14 @@ class Languages
      */
     public function id($rowNum, $language)
     {
+        Factory::getApplication()->getDocument()->getWebAssetManager()->useScript('list-view');
+
         return '<input'
-            . ' class="form-check-input"'
+            . ' class="form-check-input js-grid-item-is-checked"'
             . ' type="radio"'
             . ' id="cb' . $rowNum . '"'
             . ' name="cid"'
             . ' value="' . htmlspecialchars($language, ENT_COMPAT, 'UTF-8') . '"'
-            . ' onclick="Joomla.isChecked(this.checked);"'
             . '>';
     }
 

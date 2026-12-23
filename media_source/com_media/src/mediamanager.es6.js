@@ -11,3 +11,8 @@ window.MediaManager.Event = new Event();
 
 // Create the Vue app instance
 createApp(App).use(store).use(translate).mount('#com-media');
+
+// Fire the media manager events from the toolbar buttons
+document.querySelectorAll('[data-media-manager-event]').forEach((button) => {
+  button.addEventListener('click', () => window.MediaManager.Event.fire(button.dataset.mediaManagerEvent));
+});
